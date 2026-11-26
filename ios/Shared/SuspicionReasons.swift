@@ -10,8 +10,8 @@ struct SuspicionReason: Identifiable, Hashable {
 }
 
 enum SuspicionReasons {
-    private static let shortLinkHosts = ["bit.ly", "tinyurl", "t.co", "cutt.ly", "goo.gl", "is.gd",
-                                         "shorturl", "rb.gy", "t.ly", "s.id", "tiny.cc"]
+    private static let shortLinkHosts = ["bit.ly", "bitly.com", "tinyurl.com", "t.co", "cutt.ly", "goo.gl", "is.gd",
+                                         "shorturl.at", "rb.gy", "t.ly", "s.id", "tiny.cc", "ow.ly", "kisa.link"]
     private static let impersonatedBrands = ["ptt", "yurtiçi", "yurtici", "aras", "mng", "sürat", "surat",
                                              "e-devlet", "edevlet", "türkiye.gov", "turkiye.gov", "gib", "sgk",
                                              "icra", "emniyet", "jandarma", "gümrük", "gumruk", "turkcell",
@@ -37,10 +37,10 @@ enum SuspicionReasons {
         var reasons: [SuspicionReason] = []
         let domains = extractDomains(from: text)
 
-        if domains.contains(where: { d in shortLinkHosts.contains(where: { d.contains($0) }) }) {
+        if domains.contains(where: { d in shortLinkHosts.contains(where: { d == $0 || d.hasSuffix("." + $0) }) }) {
             reasons.append(.init(id: "shortlink", text: "Kısaltılmış bağlantı içeriyor; gerçek adres gizlenmiş.", strength: .strong))
         }
-        let brand = impersonatedBrands.first { text.contains($0) }
+        let brand = impersonatedBrands.first { containsWord($0, in: text) }
         let unofficial = domains.filter { d in !officialDomains.contains(where: { d.hasSuffix($0) }) }
         if let brand, !unofficial.isEmpty {
             reasons.append(.init(id: "impersonation",
@@ -60,6 +60,12 @@ enum SuspicionReasons {
             reasons.append(.init(id: "link", text: "Bilinmeyen bir göndericiden bağlantı içeriyor.", strength: .weak))
         }
         return reasons
+    }
+
+    /// Kelime sınırına duyarlı arama: "gib" kuralı "gibi" kelimesinde tetiklenmesin.
+    private static func containsWord(_ word: String, in text: String) -> Bool {
+        let pattern = "(?<!\\w)" + NSRegularExpression.escapedPattern(for: word) + "(?!\\w)"
+        return text.range(of: pattern, options: .regularExpression) != nil
     }
 
     static func extractDomains(from text: String) -> [String] {
