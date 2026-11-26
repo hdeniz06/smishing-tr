@@ -61,6 +61,25 @@ def main() -> None:
     out["rules_only"] = {"strong_signal_rate_on_probe": round(sum(rules_only) / len(probe), 4),
                          "strong_signal_rate_on_public_normals": round(sum(rules_norm) / len(normals), 4)}
     print("Yalnızca kurallar:", out["rules_only"])
+
+    # Deney 3b: güncel ekip verisiyle (3 sınıf) eğitilen modeller kamuya açık örneklerde
+    team_path = DATA / "team_all.csv"
+    if team_path.exists():
+        team = pd.read_csv(team_path)
+        if team.label.nunique() == 3:
+            out["team_trained"] = {}
+            for name, grid in CANDIDATES.items():
+                tag = metrics[name]["selected_hyperparam"]
+                m = dict(grid)[tag]().fit(team.text, team.label)
+                pr = m.predict(probe.text)
+                out["team_trained"][name] = {
+                    "fraud_rate": round(float((pr == "dolandirici").mean()), 4),
+                    "reklam_rate": round(float((pr == "reklam").mean()), 4),
+                    "normal_rate": round(float((pr == "normal").mean()), 4),
+                    "per_category_fraud_rate": {c: round(float((pr[probe.category == c] == "dolandirici").mean()), 4)
+                                                for c in sorted(probe.category.unique())},
+                }
+                print("ekip verisiyle eğitilen", name, out["team_trained"][name]["fraud_rate"])
     pd.concat(rows).to_csv(RESULTS / "exp2a_probe_predictions.csv", index=False)
     (RESULTS / "exp2a_probe_metrics.json").write_text(json.dumps(out, ensure_ascii=False, indent=2))
     print("Sonuçlar: results/exp2a_probe_metrics.json")

@@ -72,17 +72,24 @@ yalnızca %9'u kargo, icra, e-Devlet, şifre gibi dolandırıcılık ifadeleri i
 Bu nedenle veri seti, güncel dolandırıcılık mesajlarını temsil etmekte yetersiz kalıyor. Projenin güncel veri toplama ve
 alanlar arası genelleme (Deney 2) adımları bu boşluğu ölçmek için tasarlanmıştır.
 
-**Deney 2a: kamuya açık 46 güncel dolandırıcılık SMS'i** ([`data/probe/`](data/probe/), yalnızca test)
+**Deney 2a: kamuya açık 86 güncel dolandırıcılık SMS'i** ([`data/probe/`](data/probe/), yalnızca test)
 
-| Model | Spam olarak işaretlenen | Açık test kümesindeki normal mesajlarda yanlış alarm |
+| Model (açık veride eğitildi) | Spam olarak işaretlenen | Açık test kümesindeki normal mesajlarda yanlış alarm |
 |---|---|---|
-| TF-IDF + Multinomial NB | %69,6 | %5,1 |
-| TF-IDF + Lojistik Regresyon | %26,1 | %0,0 |
-| TF-IDF + Doğrusal SVM | %28,3 | %0,0 |
+| TF-IDF + Multinomial NB | %68,6 | %5,1 |
+| TF-IDF + Lojistik Regresyon | %25,6 | %0,0 |
+| TF-IDF + Doğrusal SVM | %27,9 | %0,0 |
 
-Açık test kümesinde hatasız olan Lojistik Regresyon, güncel dolandırıcılık mesajlarının yalnızca %26,1'ini yakalıyor.
-Sahte hukuk bürosu / HGS borcu / e-tebligat mesajlarında bu oran 1/25. Bu mesajların çoğu bağlantı yerine geri arama istiyor.
-Ayrıntılar: [`results/exp2a_probe_metrics.json`](results/exp2a_probe_metrics.json).
+Açık test kümesinde hatasız olan Lojistik Regresyon, güncel dolandırıcılık mesajlarının yalnızca %25,6'sını yakalıyor.
+Sahte hukuk bürosu / HGS borcu / e-tebligat mesajlarında bu oran daha da düşük; bu mesajların çoğu bağlantı yerine geri arama istiyor.
+
+**Deney 2b ve 3: ekip tarafından toplanan güncel mesajlar** (3 sınıf; metinler gizlilik nedeniyle depoda yok)
+
+- Açık veride eğitilen model güncel normal mesajların (doğrulama kodu, kargo bildirimi, e-fatura) %53,3'ünü spam olarak işaretliyor.
+- Güncel veriyle eğitilen 3 sınıflı modeller çapraz doğrulamada yüksek makro F1 veriyor, ancak kamuya açık dolandırıcılık
+  mesajlarının yalnızca %24,4–%30,2 aralığında bir kısmını yakalıyor (Deney 3b): veri çeşitliliği belirleyici.
+
+Ayrıntılar: [`results/`](results/).
 
 ## Gizlilik
 
