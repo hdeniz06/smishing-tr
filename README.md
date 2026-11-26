@@ -72,6 +72,17 @@ yalnızca %9'u kargo, icra, e-Devlet, şifre gibi dolandırıcılık ifadeleri i
 Bu nedenle veri seti, güncel dolandırıcılık mesajlarını temsil etmekte yetersiz kalıyor. Projenin güncel veri toplama ve
 alanlar arası genelleme (Deney 2) adımları bu boşluğu ölçmek için tasarlanmıştır.
 
+**Transformer modelleri: açık veri seti, test kümesi** ([`results/transformer_metrics.json`](results/transformer_metrics.json))
+
+| Model | Sürüm | Makro F1 | Boyut (MB) | CPU gecikme (ms) |
+|---|---|---|---|---|
+| BERTurk | 32-bit | 1,0000 | 442,6 | 136,9 |
+| BERTurk | 8-bit dinamik | 1,0000 | 186,0 | 67,6 |
+| DistilBERTurk | 32-bit | 1,0000 | 272,4 | 69,4 |
+| DistilBERTurk | 8-bit dinamik | 0,9972 | 143,3 | 30,0 |
+
+Nicemlenmiş modeller bile klasik modellerden (~1 MB) iki kat büyüklük mertebesi büyük; iOS filtre uzantısının bellek sınırı açısından cihaz içi aday klasik / Create ML modelidir.
+
 **Deney 2a: kamuya açık 86 güncel dolandırıcılık SMS'i** ([`data/probe/`](data/probe/), yalnızca test)
 
 | Model (açık veride eğitildi) | Spam olarak işaretlenen | Açık test kümesindeki normal mesajlarda yanlış alarm |
@@ -79,6 +90,8 @@ alanlar arası genelleme (Deney 2) adımları bu boşluğu ölçmek için tasarl
 | TF-IDF + Multinomial NB | %68,6 | %5,1 |
 | TF-IDF + Lojistik Regresyon | %25,6 | %0,0 |
 | TF-IDF + Doğrusal SVM | %27,9 | %0,0 |
+| BERTurk (ince ayar, Colab T4) | %38,4 | – |
+| DistilBERTurk (ince ayar, Colab T4) | %37,2 | – |
 
 Açık test kümesinde hatasız olan Lojistik Regresyon, güncel dolandırıcılık mesajlarının yalnızca %25,6'sını yakalıyor.
 Sahte hukuk bürosu / HGS borcu / e-tebligat mesajlarında bu oran daha da düşük; bu mesajların çoğu bağlantı yerine geri arama istiyor.

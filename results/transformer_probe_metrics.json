@@ -1,0 +1,32 @@
+{
+  "probe_n": 86,
+  "note": "Modeller açık veride (eğitim+doğrulama ile seçim) yeniden ince ayarlanıp kamuya açık 86 mesajda test edildi; notebooks/probe_transformers.py.",
+  "models": {
+    "dbmdz/bert-base-turkish-cased": {
+      "spam_rate": 0.3837,
+      "per_category_spam_rate": {
+        "bahis/bonus": 1.0,
+        "banka/hesap": 0.3333,
+        "diger": 0.0,
+        "e-devlet/icra/ceza": 0.3714,
+        "kargo": 0.4706,
+        "odul/kampanya": 0.25,
+        "operator/puan": 0.6667,
+        "vergi/gumruk": 0.0
+      }
+    },
+    "dbmdz/distilbert-base-turkish-cased": {
+      "spam_rate": 0.3721,
+      "per_category_spam_rate": {
+        "bahis/bonus": 1.0,
+        "banka/hesap": 0.3333,
+        "diger": 0.0,
+        "e-devlet/icra/ceza": 0.3714,
+        "kargo": 0.4118,
+        "odul/kampanya": 0.25,
+        "operator/puan": 0.6667,
+        "vergi/gumruk": 0.0
+      }
+    }
+  }
+}

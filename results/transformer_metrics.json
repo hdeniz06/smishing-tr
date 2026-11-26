@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "cpu_note": "Gecikme Colab CPU'sunda, tek mesaj, medyan.",
+    "source": "notebooks/berturk_finetune.ipynb, Google Colab (27.11.2026). Değerler notebook çıktısından (notebooks/print_results.py) aktarılmıştır."
+  },
+  "results": [
+    {
+      "model": "dbmdz/bert-base-turkish-cased",
+      "data": "public",
+      "epochs": 3,
+      "lr": 3e-05,
+      "batch_size": 32,
+      "train_time_s_gpu": 100.4,
+      "n_train": 3313,
+      "n_val": 710,
+      "n_test": 711,
+      "fp32": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class": {
+          "spam": {
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "size_mb": 442.6,
+        "cpu_latency_ms_median": 136.9
+      },
+      "int8_dynamic": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class": {
+          "spam": {
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "size_mb": 186.0,
+        "cpu_latency_ms_median": 67.64
+      }
+    },
+    {
+      "model": "dbmdz/distilbert-base-turkish-cased",
+      "data": "public",
+      "epochs": 3,
+      "lr": 3e-05,
+      "batch_size": 32,
+      "train_time_s_gpu": 47.4,
+      "n_train": 3313,
+      "n_val": 710,
+      "n_test": 711,
+      "fp32": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class": {
+          "spam": {
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "size_mb": 272.4,
+        "cpu_latency_ms_median": 69.42
+      },
+      "int8_dynamic": {
+        "accuracy": 0.9972,
+        "macro_f1": 0.9972,
+        "per_class": {
+          "spam": {
+            "precision": 0.9948,
+            "recall": 1.0
+          }
+        },
+        "size_mb": 143.3,
+        "cpu_latency_ms_median": 29.96
+      }
+    }
+  ]
+}
