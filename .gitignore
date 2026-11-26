@@ -1,0 +1,25 @@
+# Ham ve ekip tarafından toplanan veriler repoya girmez (gizlilik)
+data/raw/
+data/processed/
+data/team_collected/*
+!data/team_collected/.gitkeep
+
+# Eğitilmiş model dosyaları (büyük / yeniden üretilebilir)
+models/
+*.joblib
+*.mlmodel
+*.mlpackage/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Xcode
+ios/**/xcuserdata/
+ios/**/DerivedData/
+*.xcuserstate
+
+# macOS
+.DS_Store

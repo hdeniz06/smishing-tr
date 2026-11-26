@@ -1,0 +1,29 @@
+{
+  "veri": "TurkishSMSCollection (tekrarlar ayıklanmış)",
+  "siniflar": {
+    "normal": {
+      "n": 2212,
+      "ortalama_karakter": 46.4,
+      "baglanti_iceren_oran": 0.0005,
+      "kisaltilmis_baglanti_oran": 0.0,
+      "dolandiricilik_kelimesi_oran": 0.0077,
+      "odul_para_kelimesi_oran": 0.0014,
+      "reklam_kelimesi_oran": 0.0036
+    },
+    "spam": {
+      "n": 2522,
+      "ortalama_karakter": 176.1,
+      "baglanti_iceren_oran": 0.5714,
+      "kisaltilmis_baglanti_oran": 0.1713,
+      "dolandiricilik_kelimesi_oran": 0.0872,
+      "odul_para_kelimesi_oran": 0.2284,
+      "reklam_kelimesi_oran": 0.6586
+    }
+  },
+  "not": "Oranlar basit kelime/kalıp eşleşmesiyle hesaplanmıştır; yaklaşık bir profildir.",
+  "sadece_uzunluk_esigi": {
+    "esik_karakter": 98,
+    "test_dogruluk": 0.9508,
+    "aciklama": "Eşik eğitim kümesinde seçildi; mesaj > eşik ise spam denir."
+  }
+}

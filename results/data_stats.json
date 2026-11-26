@@ -1,0 +1,28 @@
+{
+  "seed": 42,
+  "split": "70/15/15 stratified",
+  "public": {
+    "rows_before": 4751,
+    "removed_conflicting_label_rows": 0,
+    "rows_after": 4734,
+    "label_counts": {
+      "spam": 2522,
+      "normal": 2212
+    },
+    "splits": {
+      "train": {
+        "spam": 1765,
+        "normal": 1548
+      },
+      "val": {
+        "spam": 378,
+        "normal": 332
+      },
+      "test": {
+        "spam": 379,
+        "normal": 332
+      }
+    }
+  },
+  "team": "henüz yok"
+}

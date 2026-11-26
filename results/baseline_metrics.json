@@ -1,0 +1,164 @@
+{
+  "exp1": {
+    "dataset": "TurkishSMSCollection (tekrarlar ayıklanmış)",
+    "labels": [
+      "spam",
+      "normal"
+    ],
+    "n_train": 3313,
+    "n_val": 710,
+    "n_test": 711,
+    "models": {
+      "MNB": {
+        "accuracy": 0.9747,
+        "macro_f1": 0.9745,
+        "per_class": {
+          "spam": {
+            "precision": 0.957,
+            "recall": 0.9974,
+            "f1-score": 0.9767,
+            "support": 379.0
+          },
+          "normal": {
+            "precision": 0.9968,
+            "recall": 0.9488,
+            "f1-score": 0.9722,
+            "support": 332.0
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "spam",
+            "normal"
+          ],
+          "matrix": [
+            [
+              378,
+              1
+            ],
+            [
+              17,
+              315
+            ]
+          ]
+        },
+        "selected_hyperparam": "alpha=0.01",
+        "val_macro_f1": 0.9844,
+        "val_grid": {
+          "alpha=0.01": 0.9844,
+          "alpha=0.1": 0.983,
+          "alpha=0.5": 0.973,
+          "alpha=1.0": 0.9687
+        },
+        "train_time_s": 0.12,
+        "latency_ms_median_cpu": 0.763,
+        "model_size_kb": 801.8
+      },
+      "LR": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class": {
+          "spam": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 379.0
+          },
+          "normal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 332.0
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "spam",
+            "normal"
+          ],
+          "matrix": [
+            [
+              379,
+              0
+            ],
+            [
+              0,
+              332
+            ]
+          ]
+        },
+        "selected_hyperparam": "C=10",
+        "val_macro_f1": 0.9972,
+        "val_grid": {
+          "C=10": 0.9972,
+          "C=1": 0.9958,
+          "C=5": 0.9958,
+          "C=50": 0.9958
+        },
+        "train_time_s": 0.89,
+        "latency_ms_median_cpu": 1.494,
+        "model_size_kb": 1144.4
+      },
+      "SVM": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class": {
+          "spam": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 379.0
+          },
+          "normal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 332.0
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "spam",
+            "normal"
+          ],
+          "matrix": [
+            [
+              379,
+              0
+            ],
+            [
+              0,
+              332
+            ]
+          ]
+        },
+        "selected_hyperparam": "C=0.5",
+        "val_macro_f1": 0.9972,
+        "val_grid": {
+          "C=0.5": 0.9972,
+          "C=1": 0.9972,
+          "C=5": 0.9972,
+          "C=0.1": 0.9958
+        },
+        "train_time_s": 0.73,
+        "latency_ms_median_cpu": 1.413,
+        "model_size_kb": 1065.0
+      }
+    },
+    "best_model": "LR",
+    "best_model_cv5_macro_f1": {
+      "mean": 0.9975,
+      "std": 0.0028,
+      "folds": [
+        1.0,
+        0.9988,
+        0.9963,
+        1.0,
+        0.9925
+      ]
+    },
+    "n_test_errors_best": 0
+  },
+  "exp2": null,
+  "exp3": null
+}
