@@ -154,34 +154,59 @@ def experiment2(model) -> dict | None:
     p = DATA / "team_all.csv"
     if not p.exists():
         return None
+    from rules import analyze, decide
     team = pd.read_csv(p)
     pred = model.predict(team.text)
+    hyb = np.array([decide(l, analyze(t)) for l, t in zip(pred, team.text)])
     res = {"n": len(team)}
     for lab in ("dolandirici", "reklam", "normal"):
-        mask = team.label == lab
+        mask = (team.label == lab).values
         if mask.sum():
             res[f"{lab}_n"] = int(mask.sum())
             res[f"{lab}_flagged_as_spam_rate"] = round(float((pred[mask] == "spam").mean()), 4)
-    team.assign(pred=pred).to_csv(RESULTS / "exp2_predictions.csv", index=False)
+            res[f"{lab}_hybrid"] = {c: round(float((hyb[mask] == c).mean()), 4) for c in ("fraud", "promotion", "legit")}
+    team.assign(pred=pred, hybrid=hyb).to_csv(RESULTS / "exp2_predictions.csv", index=False)
     return res
 
 
 def experiment3() -> dict | None:
-    if not (DATA / "team_train.csv").exists():
+    """Ekip verisi, 3 sınıf. Veri küçükse (< 200) tek bölme yerine tekrarlı 5 katlı çapraz doğrulama."""
+    p = DATA / "team_all.csv"
+    if not p.exists():
         return None
-    tr, va, te = (load("team", p) for p in ("train", "val", "test"))
+    from sklearn.model_selection import RepeatedStratifiedKFold
+    team = pd.read_csv(p)
     labels = ["dolandirici", "reklam", "normal"]
-    out = {"n_train": len(tr), "n_val": len(va), "n_test": len(te), "models": {}}
-    for name in ("LR", "SVM"):
-        grid = CANDIDATES[name]
-        scored = sorted(((f1_score(va.label, b().fit(tr.text, tr.label).predict(va.text), average="macro"), t, b)
-                         for t, b in grid), key=lambda x: -x[0])
-        val_f1, tag, build = scored[0]
-        m = build().fit(tr.text, tr.label)
-        res = evaluate(m, te.text, te.label, labels)
-        res.update({"selected_hyperparam": tag, "val_macro_f1": round(val_f1, 4)})
-        out["models"][name] = res
-        plot_cm(m, te.text, te.label, labels, f"Deney 3 – {name} (test)", RESULTS / f"exp3_{name.lower()}_cm.png")
+    counts = team.label.value_counts()
+    if len(counts) < 3 or counts.min() < 5:
+        return None
+    out = {"n": len(team), "label_counts": counts.to_dict(),
+           "protocol": "5 katlı tabakalı çapraz doğrulama, 10 tekrar (seed=42); ayarlar Deney 1'de seçilenler",
+           "models": {}}
+    metrics = None
+    chosen = json.loads((RESULTS / "baseline_metrics.json").read_text())["exp1"]["models"] \
+        if (RESULTS / "baseline_metrics.json").exists() else {}
+    for name in ("MNB", "LR", "SVM"):
+        tag = chosen.get(name, {}).get("selected_hyperparam") or CANDIDATES[name][0][0]
+        build = dict(CANDIDATES[name])[tag]
+        rskf = RepeatedStratifiedKFold(n_splits=5, n_repeats=10, random_state=SEED)
+        f1s, recs, cm = [], [], np.zeros((3, 3), dtype=int)
+        per_class = {l: {"precision": [], "recall": [], "f1-score": []} for l in labels}
+        for tr_idx, te_idx in rskf.split(team.text, team.label):
+            m = build().fit(team.text.iloc[tr_idx], team.label.iloc[tr_idx])
+            y, pr = team.label.iloc[te_idx], m.predict(team.text.iloc[te_idx])
+            f1s.append(f1_score(y, pr, labels=labels, average="macro", zero_division=0))
+            rep = classification_report(y, pr, labels=labels, output_dict=True, zero_division=0)
+            for l in labels:
+                for k in per_class[l]:
+                    per_class[l][k].append(rep[l][k])
+            cm += confusion_matrix(y, pr, labels=labels)
+        out["models"][name] = {
+            "hyperparam": tag,
+            "macro_f1_mean": round(float(np.mean(f1s)), 4), "macro_f1_std": round(float(np.std(f1s)), 4),
+            "per_class_mean": {l: {k: round(float(np.mean(v)), 4) for k, v in d.items()} for l, d in per_class.items()},
+            "confusion_matrix_summed": {"labels": labels, "matrix": cm.tolist()},
+        }
     return out
 
 
@@ -217,6 +242,7 @@ def to_markdown(r: dict) -> str:
 def main() -> None:
     RESULTS.mkdir(exist_ok=True)
     e1, best = experiment1()
+    (RESULTS / "baseline_metrics.json").write_text(json.dumps({"exp1": e1}, ensure_ascii=False, indent=2))
     r = {"exp1": e1, "exp2": experiment2(best), "exp3": experiment3()}
     (RESULTS / "baseline_metrics.json").write_text(json.dumps(r, ensure_ascii=False, indent=2))
     (RESULTS / "baseline_results.md").write_text(to_markdown(r))

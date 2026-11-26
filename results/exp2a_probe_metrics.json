@@ -1,7 +1,7 @@
 {
-  "probe_n": 46,
+  "probe_n": 50,
   "probe_categories": {
-    "e-devlet/icra/ceza": 25,
+    "e-devlet/icra/ceza": 29,
     "kargo": 8,
     "banka/hesap": 5,
     "bahis/bonus": 4,
@@ -12,48 +12,48 @@
   "n_sources": 32,
   "models": {
     "MNB": {
-      "model_spam_rate_on_probe": 0.6957,
-      "hybrid_fraud_rate_on_probe": 0.1087,
-      "hybrid_flagged_rate_on_probe": 0.7174,
+      "model_spam_rate_on_probe": 0.72,
+      "hybrid_fraud_rate_on_probe": 0.1,
+      "hybrid_flagged_rate_on_probe": 0.74,
       "model_false_alarm_on_public_normals": 0.0512,
       "hybrid_false_alarm_on_public_normals": 0.0512,
       "per_category_model_spam_rate": {
         "bahis/bonus": 1.0,
         "banka/hesap": 0.8,
         "diger": 0.0,
-        "e-devlet/icra/ceza": 0.64,
+        "e-devlet/icra/ceza": 0.6897,
         "kargo": 0.625,
         "odul/kampanya": 1.0,
         "operator/puan": 1.0
       }
     },
     "LR": {
-      "model_spam_rate_on_probe": 0.2609,
-      "hybrid_fraud_rate_on_probe": 0.087,
-      "hybrid_flagged_rate_on_probe": 0.2826,
+      "model_spam_rate_on_probe": 0.3,
+      "hybrid_fraud_rate_on_probe": 0.08,
+      "hybrid_flagged_rate_on_probe": 0.32,
       "model_false_alarm_on_public_normals": 0.0,
       "hybrid_false_alarm_on_public_normals": 0.0,
       "per_category_model_spam_rate": {
         "bahis/bonus": 1.0,
         "banka/hesap": 0.2,
         "diger": 0.0,
-        "e-devlet/icra/ceza": 0.04,
+        "e-devlet/icra/ceza": 0.1379,
         "kargo": 0.375,
         "odul/kampanya": 1.0,
         "operator/puan": 1.0
       }
     },
     "SVM": {
-      "model_spam_rate_on_probe": 0.2826,
-      "hybrid_fraud_rate_on_probe": 0.087,
-      "hybrid_flagged_rate_on_probe": 0.3043,
+      "model_spam_rate_on_probe": 0.32,
+      "hybrid_fraud_rate_on_probe": 0.08,
+      "hybrid_flagged_rate_on_probe": 0.34,
       "model_false_alarm_on_public_normals": 0.0,
       "hybrid_false_alarm_on_public_normals": 0.0,
       "per_category_model_spam_rate": {
         "bahis/bonus": 1.0,
         "banka/hesap": 0.4,
         "diger": 0.0,
-        "e-devlet/icra/ceza": 0.04,
+        "e-devlet/icra/ceza": 0.1379,
         "kargo": 0.375,
         "odul/kampanya": 1.0,
         "operator/puan": 1.0
@@ -61,7 +61,7 @@
     }
   },
   "rules_only": {
-    "strong_signal_rate_on_probe": 0.1304,
+    "strong_signal_rate_on_probe": 0.12,
     "strong_signal_rate_on_public_normals": 0.003
   }
 }

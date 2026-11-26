@@ -25,12 +25,30 @@
     }
   },
   "team": {
-    "rows_before": 21,
+    "rows_before": 53,
     "removed_conflicting_label_rows": 0,
-    "rows_after": 21,
+    "rows_after": 53,
     "label_counts": {
-      "dolandirici": 21
+      "dolandirici": 22,
+      "reklam": 16,
+      "normal": 15
     },
-    "splits": "bölünmedi (her sınıfta en az 10 mesaj gerekli)"
+    "splits": {
+      "train": {
+        "dolandirici": 15,
+        "normal": 11,
+        "reklam": 11
+      },
+      "val": {
+        "dolandirici": 3,
+        "reklam": 3,
+        "normal": 2
+      },
+      "test": {
+        "dolandirici": 4,
+        "normal": 2,
+        "reklam": 2
+      }
+    }
   }
 }
