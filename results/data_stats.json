@@ -24,5 +24,13 @@
       }
     }
   },
-  "team": "henüz yok"
+  "team": {
+    "rows_before": 21,
+    "removed_conflicting_label_rows": 0,
+    "rows_after": 21,
+    "label_counts": {
+      "dolandirici": 21
+    },
+    "splits": "bölünmedi (her sınıfta en az 10 mesaj gerekli)"
+  }
 }

@@ -23,3 +23,7 @@ ios/**/DerivedData/
 
 # macOS
 .DS_Store
+
+# Ekip verisinin metnini içeren çıktılar (gizlilik)
+results/exp2_predictions.csv
+results/exp3_*
