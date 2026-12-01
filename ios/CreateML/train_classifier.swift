@@ -36,7 +36,7 @@ if algoName == "bert", #available(macOS 14.0, *) {
 }
 
 let params = MLTextClassifier.ModelParameters(
-    validation: .table(valPart),
+    validation: .table(valPart, textColumn: "text", labelColumn: "label"),
     algorithm: algorithm,
     language: .turkish
 )

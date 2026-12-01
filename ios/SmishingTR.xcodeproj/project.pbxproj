@@ -1,0 +1,462 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		06F66D93D9F758662EDBE8F7 /* SmishingClassifier.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = FE27350C88585F83D8700C9D /* SmishingClassifier.mlmodel */; };
+		23C9C3C04129946F121BB046 /* SmishingDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39DF688B1BB3DDDC7D34EF2C /* SmishingDetector.swift */; };
+		31BA0FF88D1DC078860570D4 /* SuspicionReasons.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC521C97535BA6FDF0BE8D58 /* SuspicionReasons.swift */; };
+		3E079C5BB6D0A7A54F99900F /* IdentityLookup.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 24995CDD3BFD15C89591A3A3 /* IdentityLookup.framework */; };
+		476285AC427A8756A296E8AE /* SmishingTRApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FEF1054A33479BF4DB7DDBB /* SmishingTRApp.swift */; };
+		6CFA5C51ED4E664243E3AAC3 /* SuspicionReasons.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC521C97535BA6FDF0BE8D58 /* SuspicionReasons.swift */; };
+		7F445D0D2E5D7771FCFBB4B2 /* SmishingDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39DF688B1BB3DDDC7D34EF2C /* SmishingDetector.swift */; };
+		816B8881A26A96E71B4A34CF /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8561C7EF74A8F1752BE1CBFE /* ContentView.swift */; };
+		8FAB5E391964464371F3CDE4 /* MessageFilterExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B249D9C1C9F5F6C2461F595 /* MessageFilterExtension.swift */; };
+		8FFE6B0D22E27FBE0C840889 /* MessageFilterExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0E749FCB48A2C61A4111E59C /* MessageFilterExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D571A2A6048EC5C668A9B5A7 /* SmishingClassifier.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = FE27350C88585F83D8700C9D /* SmishingClassifier.mlmodel */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8DB843A26A52AFC678FFD59A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 646DC0BD1DC669EFDF3C890D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CAAC74D0CF9286C8EE8E4C0A;
+			remoteInfo = MessageFilterExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8681461F6126C3CE6A575D02 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8FFE6B0D22E27FBE0C840889 /* MessageFilterExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0E749FCB48A2C61A4111E59C /* MessageFilterExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = MessageFilterExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		24995CDD3BFD15C89591A3A3 /* IdentityLookup.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IdentityLookup.framework; path = System/Library/Frameworks/IdentityLookup.framework; sourceTree = SDKROOT; };
+		39DF688B1BB3DDDC7D34EF2C /* SmishingDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmishingDetector.swift; sourceTree = "<group>"; };
+		4B249D9C1C9F5F6C2461F595 /* MessageFilterExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageFilterExtension.swift; sourceTree = "<group>"; };
+		4FEF1054A33479BF4DB7DDBB /* SmishingTRApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmishingTRApp.swift; sourceTree = "<group>"; };
+		8561C7EF74A8F1752BE1CBFE /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		D6653D7865D9AA6838913B5C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		D85BE07EF70FEDE29D8EA891 /* SmishingTR.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SmishingTR.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EC521C97535BA6FDF0BE8D58 /* SuspicionReasons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuspicionReasons.swift; sourceTree = "<group>"; };
+		F7CFC026E31CFD07FEE3A4E0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		FE27350C88585F83D8700C9D /* SmishingClassifier.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = SmishingClassifier.mlmodel; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FB339F41F115CEFBD21B80D2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3E079C5BB6D0A7A54F99900F /* IdentityLookup.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		7314685C43EEC2B52FEC0F5A /* SmishingTR */ = {
+			isa = PBXGroup;
+			children = (
+				8561C7EF74A8F1752BE1CBFE /* ContentView.swift */,
+				D6653D7865D9AA6838913B5C /* Info.plist */,
+				4FEF1054A33479BF4DB7DDBB /* SmishingTRApp.swift */,
+			);
+			path = SmishingTR;
+			sourceTree = "<group>";
+		};
+		A296931812F8688AB5A2BFC2 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				39DF688B1BB3DDDC7D34EF2C /* SmishingDetector.swift */,
+				EC521C97535BA6FDF0BE8D58 /* SuspicionReasons.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		A61370D1E5A23C93EA728E9C /* MessageFilterExtension */ = {
+			isa = PBXGroup;
+			children = (
+				F7CFC026E31CFD07FEE3A4E0 /* Info.plist */,
+				4B249D9C1C9F5F6C2461F595 /* MessageFilterExtension.swift */,
+			);
+			path = MessageFilterExtension;
+			sourceTree = "<group>";
+		};
+		B16B78FAC69D5913BF5208D6 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				24995CDD3BFD15C89591A3A3 /* IdentityLookup.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		E8D260035A47434F308A03FF = {
+			isa = PBXGroup;
+			children = (
+				FE27350C88585F83D8700C9D /* SmishingClassifier.mlmodel */,
+				A61370D1E5A23C93EA728E9C /* MessageFilterExtension */,
+				A296931812F8688AB5A2BFC2 /* Shared */,
+				7314685C43EEC2B52FEC0F5A /* SmishingTR */,
+				B16B78FAC69D5913BF5208D6 /* Frameworks */,
+				F32D6161B7794D9C94131143 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F32D6161B7794D9C94131143 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0E749FCB48A2C61A4111E59C /* MessageFilterExtension.appex */,
+				D85BE07EF70FEDE29D8EA891 /* SmishingTR.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7E897C0ABF7B4F5BB6AE81F4 /* SmishingTR */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2C258518DA9489E7E6734808 /* Build configuration list for PBXNativeTarget "SmishingTR" */;
+			buildPhases = (
+				7ADF51A4BFA421D7959C83D0 /* Sources */,
+				8681461F6126C3CE6A575D02 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4869A85859BAE3636CE64C97 /* PBXTargetDependency */,
+			);
+			name = SmishingTR;
+			packageProductDependencies = (
+			);
+			productName = SmishingTR;
+			productReference = D85BE07EF70FEDE29D8EA891 /* SmishingTR.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CAAC74D0CF9286C8EE8E4C0A /* MessageFilterExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 200F4F421979382CEAAA3BEE /* Build configuration list for PBXNativeTarget "MessageFilterExtension" */;
+			buildPhases = (
+				9DC702EEE6C8FF4961E5E0D9 /* Sources */,
+				FB339F41F115CEFBD21B80D2 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MessageFilterExtension;
+			packageProductDependencies = (
+			);
+			productName = MessageFilterExtension;
+			productReference = 0E749FCB48A2C61A4111E59C /* MessageFilterExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		646DC0BD1DC669EFDF3C890D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					7E897C0ABF7B4F5BB6AE81F4 = {
+						ProvisioningStyle = Automatic;
+					};
+					CAAC74D0CF9286C8EE8E4C0A = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 20788F40D71B51DC2AA1D9A2 /* Build configuration list for PBXProject "SmishingTR" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = E8D260035A47434F308A03FF;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F32D6161B7794D9C94131143 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CAAC74D0CF9286C8EE8E4C0A /* MessageFilterExtension */,
+				7E897C0ABF7B4F5BB6AE81F4 /* SmishingTR */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7ADF51A4BFA421D7959C83D0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				816B8881A26A96E71B4A34CF /* ContentView.swift in Sources */,
+				06F66D93D9F758662EDBE8F7 /* SmishingClassifier.mlmodel in Sources */,
+				23C9C3C04129946F121BB046 /* SmishingDetector.swift in Sources */,
+				476285AC427A8756A296E8AE /* SmishingTRApp.swift in Sources */,
+				6CFA5C51ED4E664243E3AAC3 /* SuspicionReasons.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9DC702EEE6C8FF4961E5E0D9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8FAB5E391964464371F3CDE4 /* MessageFilterExtension.swift in Sources */,
+				D571A2A6048EC5C668A9B5A7 /* SmishingClassifier.mlmodel in Sources */,
+				7F445D0D2E5D7771FCFBB4B2 /* SmishingDetector.swift in Sources */,
+				31BA0FF88D1DC078860570D4 /* SuspicionReasons.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4869A85859BAE3636CE64C97 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CAAC74D0CF9286C8EE8E4C0A /* MessageFilterExtension */;
+			targetProxy = 8DB843A26A52AFC678FFD59A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		14C62AB9F05C40CB1694F71B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = SmishingTR/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = tr.edu.istun.smishingtr.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		1D7E3C5CA40842EFAF0C0277 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = MessageFilterExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = tr.edu.istun.smishingtr.app.filter;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		47D263B5F6E1F8946D5C6F64 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = MessageFilterExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = tr.edu.istun.smishingtr.app.filter;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D30E9F23145E98832338988D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D3C226A04250758180F066D6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = SmishingTR/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = tr.edu.istun.smishingtr.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		FDEA5B245666B2F147FF7404 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		200F4F421979382CEAAA3BEE /* Build configuration list for PBXNativeTarget "MessageFilterExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1D7E3C5CA40842EFAF0C0277 /* Debug */,
+				47D263B5F6E1F8946D5C6F64 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		20788F40D71B51DC2AA1D9A2 /* Build configuration list for PBXProject "SmishingTR" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D30E9F23145E98832338988D /* Debug */,
+				FDEA5B245666B2F147FF7404 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2C258518DA9489E7E6734808 /* Build configuration list for PBXNativeTarget "SmishingTR" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				14C62AB9F05C40CB1694F71B /* Debug */,
+				D3C226A04250758180F066D6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 646DC0BD1DC669EFDF3C890D /* Project object */;
+}

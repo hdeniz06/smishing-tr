@@ -1,0 +1,55 @@
+# Xcode projesini üretir:  cd ios && xcodegen generate
+# Önce modeli eğitin (ios/README.md, adım 1): ios/SmishingClassifier.mlmodel gerekir.
+name: SmishingTR
+options:
+  bundleIdPrefix: tr.edu.istun.smishingtr
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  SmishingTR:
+    type: application
+    platform: iOS
+    sources:
+      - SmishingTR
+      - Shared
+      - path: SmishingClassifier.mlmodel
+        buildPhase: sources
+    info:
+      path: SmishingTR/Info.plist
+      properties:
+        CFBundleDisplayName: SmishingTR
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: tr.edu.istun.smishingtr.app
+    dependencies:
+      - target: MessageFilterExtension
+        embed: true
+  MessageFilterExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - MessageFilterExtension
+      - Shared
+      - path: SmishingClassifier.mlmodel
+        buildPhase: sources
+    info:
+      path: MessageFilterExtension/Info.plist
+      properties:
+        CFBundleDisplayName: SmishingTR Filtre
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.identitylookup.message-filter
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).MessageFilterExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: tr.edu.istun.smishingtr.app.filter
+    dependencies:
+      - sdk: IdentityLookup.framework
